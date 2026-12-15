@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test - Nombres décimaux - 6ème - Sid KHALIFA</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    background:#eef3f8;
+    color:#1a2a3a;
+    line-height:1.5;
+  }
+  header {
+    background:#1a4e8a;
+    color:#fff;
+    padding:20px;
+    text-align:center;
+    border-bottom:6px solid #f5a623;
+  }
+  header img { max-width:180px; height:auto; display:block; margin:0 auto 10px; border-radius:8px; }
+  header h1 { font-size:1.5em; }
+  header p { font-size:0.95em; margin-top:6px; color:#ffe9c5; }
+  .container { max-width:850px; margin:20px auto; padding:0 15px; }
+  .info {
+    background:#fff; border-left:6px solid #f5a623;
+    padding:12px 18px; border-radius:6px; margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,.08); font-size:0.95em;
+  }
+  .question {
+    background:#fff; border-radius:8px; padding:15px 18px; margin-bottom:14px;
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+    border-left:6px solid #1a4e8a;
+  }
+  .question p.qtext { font-weight:bold; margin-bottom:10px; }
+  .question input {
+    font-size:1em; padding:6px 10px; width:160px;
+    border:2px solid #b8c6d6; border-radius:5px;
+  }
+  .question input:focus { outline:none; border-color:#1a4e8a; }
+  .question.correct { border-left-color:#1e8e3e; background:#f0fbf2; }
+  .question.wrong { border-left-color:#d93025; background:#fdf1f0; }
+  .question.correct input { border-color:#1e8e3e; color:#1e8e3e; font-weight:bold; }
+  .question.wrong input { border-color:#d93025; color:#d93025; font-weight:bold; }
+  .feedback { font-weight:bold; margin-top:6px; font-size:0.9em; }
+  .feedback.ok { color:#1e8e3e; }
+  .feedback.ko { color:#d93025; }
+  .btn-zone { text-align:center; margin:25px 0; }
+  button {
+    font-size:1.05em; font-weight:bold; color:#fff;
+    padding:12px 28px; border:none; border-radius:8px;
+    cursor:pointer; margin:0 8px 10px;
+    box-shadow:0 3px 6px rgba(0,0,0,.2);
+  }
+  #btnCorriger { background:#1e8e3e; }
+  #btnCorrige { background:#f5a623; }
+  #btnTelecharger { background:#1a4e8a; }
+  button:hover { opacity:.9; }
+  #resultat {
+    background:#fff; border-radius:8px; padding:18px; text-align:center;
+    font-size:1.2em; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,.1);
+    margin-bottom:20px; display:none;
+  }
+  #corrigé { display:none; background:#fffaf0; border:2px solid #f5a623;
+    border-radius:8px; padding:20px; margin-bottom:30px; }
+  #corrigé h2 { color:#1a4e8a; margin-bottom:12px; }
+  #corrigé .exp { margin-bottom:10px; padding:10px; background:#fff;
+    border-radius:6px; border-left:4px solid #1a4e8a; font-size:0.95em; }
+  footer { text-align:center; padding:15px; font-size:0.85em; color:#5a6a7a; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="Logo canva2.jpg" alt="Logo">
+  <h1>Test de connaissances : Les nombres décimaux</h1>
+  <p>Addition, soustraction, multiplication et division - Niveau 6ème</p>
+  <p><strong>Exercice de Sid KHALIFA</strong></p>
+</header>
+
+<div class="container">
+  <div class="info">
+    <strong>Consigne :</strong> calcule et écris ta réponse dans la case (utilise le point ou la virgule, ex : 12.5 ou 12,5). Clique sur <strong>Corriger</strong> : les bonnes réponses s'affichent en <span style="color:#1e8e3e;font-weight:bold;">vert</span>, les erreurs en <span style="color:#d93025;font-weight:bold;">rouge</span>.
+  </div>
+
+  <div id="resultat"></div>
+  <div id="quiz"></div>
+
+  <div class="btn-zone">
+    <button id="btnCorriger" onclick="corriger()">Corriger</button>
+    <button id="btnCorrige" onclick="voirCorrige()">Corrigé avec explications</button>
+    <button id="btnTelecharger" onclick="telecharger()">Télécharger mes résultats</button>
+  </div>
+
+  <div id="corrigé"></div>
+</div>
+
+<footer>Exercice de Sid KHALIFA - Test de nombres décimaux - 6ème</footer>
+
+<script>
+// Questions : [énoncé, réponse exacte, explication]
+const questions = [
+  ["Addition : 3,5 + 2,4 = ?", "5.9", "On aligne les virgules : 3,5 + 2,4 = 5,9."],
+  ["Addition : 12,75 + 8,25 = ?", "21", "12,75 + 8,25 = 21,00 soit 21. Les parties décimales s'annulent."],
+  ["Addition : 7,05 + 13,6 = ?", "20.65", "On aligne les virgules : 7,05 + 13,60 = 20,65."],
+  ["Addition : 0,375 + 2,625 = ?", "3", "0,375 + 2,625 = 3,000 soit 3."],
+  ["Soustraction : 9,8 - 4,3 = ?", "5.5", "On aligne les virgules : 9,8 - 4,3 = 5,5."],
+  ["Soustraction : 15,4 - 7,85 = ?", "7.55", "15,40 - 7,85 = 7,55. On ajoute un zéro à 15,4 pour poser l'opération."],
+  ["Soustraction : 20 - 6,07 = ?", "13.93", "20,00 - 6,07 = 13,93. On écrit 20 sous la forme 20,00."],
+  ["Soustraction : 5,505 - 2,6 = ?", "2.905", "5,505 - 2,600 = 2,905."],
+  ["Multiplication : 2,5 × 4 = ?", "10", "2,5 × 4 = 10. On multiplie 25 × 4 = 100 puis on divise par 10."],
+  ["Multiplication : 3,2 × 1,5 = ?", "4.8", "32 × 15 = 480. Il y a 2 chiffres après la virgule au total, donc 4,80."],
+  ["Multiplication : 0,25 × 0,4 = ?", "0.1", "25 × 4 = 100. Il y a 3 chiffres après la virgule au total, donc 0,100 = 0,1."],
+  ["Multiplication : 6,05 × 3 = ?", "18.15", "605 × 3 = 1815. Il y a 2 chiffres après la virgule, donc 18,15."],
+  ["Division : 7,2 ÷ 2 = ?", "3.6", "7,2 ÷ 2 = 3,6. On divise 72 par 2 puis on place la virgule."],
+  ["Division : 4,8 ÷ 4 = ?", "1.2", "4,8 ÷ 4 = 1,2."],
+  ["Division : 9,6 ÷ 0,3 = ?", "32", "On multiplie les deux nombres par 10 : 96 ÷ 3 = 32."],
+  ["Division : 15 ÷ 0,5 = ?", "30", "Diviser par 0,5 revient à multiplier par 2 : 15 × 2 = 30."],
+  ["Division : 25,5 ÷ 5 = ?", "5.1", "25,5 ÷ 5 = 5,1."],
+  ["Problème : Léa achète 2,5 kg de pommes à 3 € le kg. Combien paie-t-elle en € ?", "7.5", "2,5 × 3 = 7,5. Elle paie 7,50 €."],
+  ["Problème : Un ruban de 12,4 m est coupé en 4 morceaux égaux. Longueur d'un morceau en m ?", "3.1", "12,4 ÷ 4 = 3,1. Chaque morceau mesure 3,1 m."],
+  ["Problème : Tom avait 20 €. Il a dépensé 7,35 €. Combien lui reste-t-il en € ?", "12.65", "20,00 - 7,35 = 12,65. Il lui reste 12,65 €."]
+];
+
+const quiz = document.getElementById("quiz");
+questions.forEach((q, i) => {
+  quiz.innerHTML += `
+    <div class="question" id="q${i}">
+      <p class="qtext">Question ${i+1}. ${q[0]}</p>
+      <input type="text" id="rep${i}" autocomplete="off" placeholder="Ta réponse">
+      <div class="feedback" id="fb${i}"></div>
+    </div>`;
+});
+
+function normaliser(v) {
+  return v.trim().replace(",", ".").replace(/\s/g, "");
+}
+
+function corriger() {
+  let score = 0;
+  const categories = {add:0, sous:0, mult:0, div:0, prob:0};
+  const catTotals = {add:0, sous:0, mult:0, div:0, prob:0};
+  const catOf = i => i<4?"add":i<8?"sous":i<12?"mult":i<17?"div":"prob";
+
+  questions.forEach((q, i) => {
+    const div = document.getElementById("q"+i);
+    const fb = document.getElementById("fb"+i);
+    const rep = normaliser(document.getElementById("rep"+i).value);
+    catTotals[catOf(i)]++;
+    if (rep !== "" && Math.abs(parseFloat(rep) - parseFloat(q[1])) < 0.0001) {
+      div.className = "question correct";
+      fb.className = "feedback ok";
+      fb.textContent = "✔ Correct !";
+      score++;
+      categories[catOf(i)]++;
+    } else {
+      div.className = "question wrong";
+      fb.className = "feedback ko";
+      fb.textContent = "✘ Faux ou vide. Bonne réponse : " + q[1].replace(".", ",");
+    }
+  });
+
+  const res = document.getElementById("resultat");
+  res.style.display = "block";
+  res.innerHTML = `Score : ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)<br>
+    <span style="font-size:0.75em;font-weight:normal;">
+    Additions : ${categories.add}/4 - Soustractions : ${categories.sous}/4 -
+    Multiplications : ${categories.mult}/4 - Divisions : ${categories.div}/5 -
+    Problèmes : ${categories.prob}/3</span>`;
+
+  let conseil = "";
+  if (score >= 17) conseil = "Excellent ! Maîtrise solide, tu peux passer à des exercices plus complexes.";
+  else if (score >= 12) conseil = "Bon niveau ! Revois les catégories où tu as perdu des points.";
+  else conseil = "Il faut reprendre les bases : entraîne-toi d'abord sur les opérations les moins réussies.";
+  res.innerHTML += `<br><span style="font-size:0.8em;font-weight:normal;color:#1a4e8a;">${conseil}</span>`;
+  window.dernierScore = {score, categories, catTotals};
+}
+
+function voirCorrige() {
+  const c = document.getElementById("corrigé");
+  let html = "<h2>Corrigé détaillé avec explications</h2>";
+  questions.forEach((q, i) => {
+    html += `<div class="exp"><strong>Q${i+1}.</strong> Réponse : <strong>${q[1].replace(".", ",")}</strong><br>${q[2]}</div>`;
+  });
+  c.innerHTML = html;
+  c.style.display = "block";
+  c.scrollIntoView({behavior:"smooth"});
+}
+
+function telecharger() {
+  const s = window.dernierScore;
+  let txt = "TEST - NOMBRES DECIMAUX - 6eme\nExercice de Sid KHALIFA\n";
+  txt += "Date : " + new Date().toLocaleDateString("fr-FR") + "\n";
+  txt += "================================\n\n";
+  if (s) {
+    txt += `SCORE GLOBAL : ${s.score}/${questions.length}\n\n`;
+    txt += "Points forts / lacunes :\n";
+    txt += `- Additions : ${s.categories.add}/${s.catTotals.add}\n`;
+    txt += `- Soustractions : ${s.categories.sous}/${s.catTotals.sous}\n`;
+    txt += `- Multiplications : ${s.categories.mult}/${s.catTotals.mult}\n`;
+    txt += `- Divisions : ${s.categories.div}/${s.catTotals.div}\n`;
+    txt += `- Problemes : ${s.categories.prob}/${s.catTotals.prob}\n\n`;
+  } else {
+    txt += "Aucune correction effectuee.\n\n";
+  }
+  txt += "Detail des reponses :\n";
+  questions.forEach((q, i) => {
+    const rep = document.getElementById("rep"+i).value || "(vide)";
+    const cls = document.getElementById("q"+i).className;
+    const etat = cls.includes("correct") ? "CORRECT" : cls.includes("wrong") ? "FAUX" : "NON CORRIGE";
+    txt += `Q${i+1}. ${q[0]}\n   Ta reponse : ${rep} -> ${etat}\n   Bonne reponse : ${q[1].replace(".", ",")}\n   Explication : ${q[2]}\n\n`;
+  });
+  const blob = new Blob([txt], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "resultats-test-decimaux-6e.txt";
+  a.click();
+}
+</script>
+</body>
+</html>
